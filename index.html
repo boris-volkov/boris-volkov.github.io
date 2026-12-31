@@ -16,34 +16,19 @@
 <body>
 
 <header class="topbar">
-	<a class="brand" href="/">Boris Volkov</a>
-	<nav aria-label="Categories">
-		<a href="#art">Art</a>
-		<a href="#games">Games</a>
-		<a href="#math">Math</a>
-		<a href="#music">Music</a>
-		<a href="#programming">Programming</a>
-	</nav>
+	<h1 class="brand">Boris Volkov</h1>
 	<div class="end"><a class="btn" href="https://github.com/boris-volkov">GitHub</a></div>
 </header>
 
 <main>
 
-<div class="intro">
-	<h1>Programs for practicing things worth practicing</h1>
-	<p>Math, music, chess, and the game of go. Most of these run right here in
-	   the browser, a few are for downloading or building, and every one comes
-	   with its source.</p>
-</div>
-
 <!-- One <section data-dir> per category folder in Documents\GitHub, one
      <li class="project"> per project. How to add one is in README.md. -->
 
+<div class="column">
+
 <section data-dir="art" id="art" class="category">
-	<header>
-		<h2>Art</h2>
-	</header>
-	<div>
+	<h2>Art</h2>
 	<ul class="panel">
 
 		<li class="project" data-name="juggler">
@@ -71,14 +56,102 @@
 		</li>
 
 	</ul>
-	</div>
 </section>
 
+<section data-dir="music" id="music" class="category">
+	<h2>Music</h2>
+	<ul class="panel">
+
+		<li class="project" data-name="music_theory">
+			<h3 class="name"><a href="/music/">Piano Lab</a></h3>
+			<details><summary>Ear training and music theory</summary>
+				<p>Exercises for reading notes, intervals, chords, scales and rhythm. Works with a MIDI keyboard.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/music" aria-label="Source of Piano Lab">Source</a>
+			<a class="run btn" href="/music/" aria-label="Open Piano Lab">Open</a>
+		</li>
+
+		<li class="project" data-name="piano_visualizer">
+			<h3 class="name"><a href="/piano-visualizer/">Piano Visualizer</a></h3>
+			<details><summary>Displays notes from a MIDI keyboard</summary>
+				<p>Shows the notes you play on a MIDI keyboard in colour, as you play them.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/piano-visualizer" aria-label="Source of Piano Visualizer">Source</a>
+			<a class="run btn" href="/piano-visualizer/" aria-label="Open Piano Visualizer">Open</a>
+		</li>
+
+	</ul>
+</section>
+
+<section data-dir="programming" id="programming" class="category">
+	<h2>Programming</h2>
+	<ul class="panel">
+
+		<li class="project" data-name="2d_engine">
+			<h3 class="name"><a href="/2d_engine/">2D Engine</a></h3>
+			<details><summary>Platform game engine</summary>
+				<p>A small platform game with running, jumping, a jetpack and a ball to throw. Written without a game library.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/2d_engine" aria-label="Source of 2D Engine">Source</a>
+			<a class="run btn" href="/2d_engine/" aria-label="Open 2D Engine">Open</a>
+		</li>
+
+		<li class="project" data-name="c_graphics">
+			<h3 class="name"><a href="https://github.com/boris-volkov/Cgraphics">C Graphics</a></h3>
+			<details><summary>Graphics library in C</summary>
+				<p>A C library that draws shapes and writes them to image files, without opening a window.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/Cgraphics" aria-label="Source of C Graphics">Source</a>
+		</li>
+
+		<li class="project" data-name="handheld">
+			<h3 class="name"><a href="https://github.com/boris-volkov/handheld">Handheld</a></h3>
+			<details><summary>Handheld computer for math practice</summary>
+				<p>Hardware and software for a handheld math practice device.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/handheld" aria-label="Source of Handheld">Source</a>
+		</li>
+
+		<li class="project" data-name="LMC">
+			<h3 class="name"><a href="/LMC/">Little Man Computer</a></h3>
+			<details><summary>CPU simulator</summary>
+				<p>A simulator of the Little Man Computer, a simplified model used to teach how a CPU works. Write assembly and step through it one instruction at a time.</p></details>
+			<a class="source" href="https://github.com/boris-volkov/LMC" aria-label="Source of Little Man Computer">Source</a>
+			<a class="run btn" href="/LMC/" aria-label="Open Little Man Computer">Open</a>
+		</li>
+
+	</ul>
+
+	<section data-dir="examples" class="sub">
+		<h3>Examples</h3>
+		<ul class="panel">
+
+			<li class="project" data-name="chaos_graph">
+				<h4 class="name"><a href="https://github.com/boris-volkov/chaos_graph">Chaos Graph</a></h4>
+				<details><summary>Plots a bifurcation diagram</summary>
+					<p>A Python script that plots a bifurcation diagram.</p></details>
+				<a class="source" href="https://github.com/boris-volkov/chaos_graph" aria-label="Source of Chaos Graph">Source</a>
+			</li>
+
+			<li class="project" data-name="connect_four">
+				<h4 class="name"><a href="https://github.com/boris-volkov/connect_four">Connect Four</a></h4>
+				<details><summary>Connect four in the terminal</summary>
+					<p>Connect four for the terminal, written in Python.</p></details>
+				<a class="source" href="https://github.com/boris-volkov/connect_four" aria-label="Source of Connect Four">Source</a>
+			</li>
+
+			<li class="project" data-name="stock_trader">
+				<h4 class="name"><a href="https://github.com/boris-volkov/stock_trader">Stock Trader</a></h4>
+				<details><summary>Text-based trading game</summary>
+					<p>A terminal game written in Python. Start with $10,000, pay rent each month, and trade one stock with random prices for a year.</p></details>
+				<a class="source" href="https://github.com/boris-volkov/stock_trader" aria-label="Source of Stock Trader">Source</a>
+			</li>
+
+		</ul>
+	</section>
+</section>
+
+</div>
+
+<div class="column">
+
 <section data-dir="games" id="games" class="category">
-	<header>
-		<h2>Games</h2>
-	</header>
-	<div>
+	<h2>Games</h2>
 	<ul class="panel">
 
 		<li class="project" data-name="chess_trainer">
@@ -120,14 +193,10 @@
 		</li>
 
 	</ul>
-	</div>
 </section>
 
 <section data-dir="math" id="math" class="category">
-	<header>
-		<h2>Math</h2>
-	</header>
-	<div>
+	<h2>Math</h2>
 	<ul class="panel">
 
 		<li class="project" data-name="box_plots">
@@ -203,109 +272,13 @@
 		</li>
 
 	</ul>
-	</div>
 </section>
 
-<section data-dir="music" id="music" class="category">
-	<header>
-		<h2>Music</h2>
-	</header>
-	<div>
-	<ul class="panel">
-
-		<li class="project" data-name="music_theory">
-			<h3 class="name"><a href="/music/">Piano Lab</a></h3>
-			<details><summary>Ear training and music theory</summary>
-				<p>Exercises for reading notes, intervals, chords, scales and rhythm. Works with a MIDI keyboard.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/music" aria-label="Source of Piano Lab">Source</a>
-			<a class="run btn" href="/music/" aria-label="Open Piano Lab">Open</a>
-		</li>
-
-		<li class="project" data-name="piano_visualizer">
-			<h3 class="name"><a href="/piano-visualizer/">Piano Visualizer</a></h3>
-			<details><summary>Displays notes from a MIDI keyboard</summary>
-				<p>Shows the notes you play on a MIDI keyboard in colour, as you play them.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/piano-visualizer" aria-label="Source of Piano Visualizer">Source</a>
-			<a class="run btn" href="/piano-visualizer/" aria-label="Open Piano Visualizer">Open</a>
-		</li>
-
-	</ul>
-	</div>
-</section>
-
-<section data-dir="programming" id="programming" class="category">
-	<header>
-		<h2>Programming</h2>
-	</header>
-	<div>
-	<ul class="panel">
-
-		<li class="project" data-name="2d_engine">
-			<h3 class="name"><a href="/2d_engine/">2D Engine</a></h3>
-			<details><summary>Platform game engine</summary>
-				<p>A small platform game with running, jumping, a jetpack and a ball to throw. Written without a game library.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/2d_engine" aria-label="Source of 2D Engine">Source</a>
-			<a class="run btn" href="/2d_engine/" aria-label="Open 2D Engine">Open</a>
-		</li>
-
-		<li class="project" data-name="c_graphics">
-			<h3 class="name"><a href="https://github.com/boris-volkov/Cgraphics">C Graphics</a></h3>
-			<details><summary>Graphics library in C</summary>
-				<p>A C library that draws shapes and writes them to image files, without opening a window.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/Cgraphics" aria-label="Source of C Graphics">Source</a>
-		</li>
-
-		<li class="project" data-name="handheld">
-			<h3 class="name"><a href="https://github.com/boris-volkov/handheld">Handheld</a></h3>
-			<details><summary>Handheld computer for math practice</summary>
-				<p>Hardware and software for a handheld math practice device.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/handheld" aria-label="Source of Handheld">Source</a>
-		</li>
-
-		<li class="project" data-name="LMC">
-			<h3 class="name"><a href="/LMC/">Little Man Computer</a></h3>
-			<details><summary>CPU simulator</summary>
-				<p>A simulator of the Little Man Computer, a simplified model used to teach how a CPU works. Write assembly and step through it one instruction at a time.</p></details>
-			<a class="source" href="https://github.com/boris-volkov/LMC" aria-label="Source of Little Man Computer">Source</a>
-			<a class="run btn" href="/LMC/" aria-label="Open Little Man Computer">Open</a>
-		</li>
-
-	</ul>
-
-	<section data-dir="examples" class="sub">
-		<h3>Examples</h3>
-		<ul class="panel">
-
-			<li class="project" data-name="chaos_graph">
-				<h4 class="name"><a href="https://github.com/boris-volkov/chaos_graph">Chaos Graph</a></h4>
-				<details><summary>Plots a bifurcation diagram</summary>
-					<p>A Python script that plots a bifurcation diagram.</p></details>
-				<a class="source" href="https://github.com/boris-volkov/chaos_graph" aria-label="Source of Chaos Graph">Source</a>
-			</li>
-
-			<li class="project" data-name="connect_four">
-				<h4 class="name"><a href="https://github.com/boris-volkov/connect_four">Connect Four</a></h4>
-				<details><summary>Connect four in the terminal</summary>
-					<p>Connect four for the terminal, written in Python.</p></details>
-				<a class="source" href="https://github.com/boris-volkov/connect_four" aria-label="Source of Connect Four">Source</a>
-			</li>
-
-			<li class="project" data-name="stock_trader">
-				<h4 class="name"><a href="https://github.com/boris-volkov/stock_trader">Stock Trader</a></h4>
-				<details><summary>Text-based trading game</summary>
-					<p>A terminal game written in Python. Start with $10,000, pay rent each month, and trade one stock with random prices for a year.</p></details>
-				<a class="source" href="https://github.com/boris-volkov/stock_trader" aria-label="Source of Stock Trader">Source</a>
-			</li>
-
-		</ul>
-	</section>
-	</div>
-</section>
+</div>
 
 </main>
 
 <footer class="foot">
-	<p>No frameworks, no build step, no analytics, no cookie banner.</p>
 	<p><a href="/design/">How these pages are designed</a></p>
 </footer>
 
