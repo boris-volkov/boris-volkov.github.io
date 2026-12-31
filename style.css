@@ -41,6 +41,9 @@ main {
 .name a { color: var(--ink); text-decoration: none; }
 .name a:hover { color: var(--accent); text-decoration: underline; }
 
+/* What a visitor needs before it will work: a device, or a computer. */
+.needs { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--red); }
+
 /* The most important projects. The second line also gives the star a spoken name. */
 .starred .name::after { content: "★"; margin-left: 6px; color: var(--gold); }
 .starred .name::after { content: "★" / "starred"; }
@@ -75,6 +78,7 @@ main {
 	main { padding-top: 24px; }
 	/* name and buttons on one line, the description under both */
 	.project { grid-template-areas: "name source run" "about about about"; }
+	.needs { display: block; margin-left: 0; }
 	.source { padding: 12px 0; }
 	.project summary { padding: 4px 0; }
 }
