@@ -1,49 +1,33 @@
 /* The landing page's own layout. Colours, type and buttons come from
    design/base.css; nothing here should name a colour directly. */
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h1.brand { margin: 0; }
+h1.brand:hover { color: inherit; }
 
-.topbar { position: sticky; top: 0; z-index: 10; }
-.topbar nav { display: flex; gap: 4px; margin-left: 10px; }
-.topbar nav a {
-	padding: 6px 10px; border-radius: var(--r-in);
-	color: var(--muted); text-decoration: none; font-size: 13px;
+main, .foot { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Two columns, filled by hand in index.html so that they come out level. */
+main {
+	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 32px; padding-top: 32px;
 }
-.topbar nav a:hover { background: var(--sel); color: var(--ink); }
 
-main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-.intro { padding: 56px 0 48px; }
-.intro h1 {
-	margin: 0 0 12px; max-width: 22ch;
-	font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em;
-	text-wrap: balance;
-}
-.intro p { margin: 0; max-width: 58ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
-
-/* ── a category: its name on the left, its projects on the right ── */
-.category {
-	display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px;
-	margin-bottom: 40px;
-	scroll-margin-top: calc(var(--bar-h) + 20px);
-}
-.category > header { padding-top: 14px; }
-.category h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.category { margin-bottom: 32px; }
+.category h2 { margin: 0 0 8px 2px; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 .category ul { margin: 0; padding: 0; list-style: none; }
-.sub { margin-top: 20px; }
-.sub h3 { margin: 0 0 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.sub { margin-top: 16px; }
+.sub h3 { margin: 0 0 8px 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
 /* ── one project ── */
 .project {
 	display: grid; align-items: center;
-	grid-template-columns: minmax(0, 1fr) 52px 88px;
+	grid-template-columns: minmax(0, 1fr) 46px 88px;
 	grid-template-areas: "name source run" "about source run";
-	column-gap: 16px;
-	padding: 12px 14px 12px 16px;
+	column-gap: 12px;
+	padding: 10px 12px 10px 16px;
 }
 /* Opening a description makes the row taller but leaves its buttons where they were. */
-@media (min-width: 621px) {
+@media (min-width: 481px) {
 	.project:has(details[open]) { align-items: start; }
 	.project:has(details[open]) .run    { margin-top: 3px; }
 	.project:has(details[open]) .source { margin-top: 10px; }
@@ -73,27 +57,17 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .source { grid-area: source; font-size: 13px; }
 .run    { grid-area: run; }
 
-.foot {
-	display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
-	padding-top: 20px; padding-bottom: 40px;
-	font-size: 13px; color: var(--muted);
-}
+.foot { padding-bottom: 32px; font-size: 13px; }
 .foot p { margin: 0; }
 
 @media (max-width: 860px) {
-	.category { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-	.category > header { padding: 0 0 0 2px; }
+	main { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 620px) {
-	.topbar { flex-wrap: wrap; gap: 0 14px; padding: 6px 12px 4px 16px; }
-	.topbar nav { order: 3; width: 100%; margin: 0 0 0 -10px; overflow-x: auto; }
-	.topbar nav a { padding: 10px; }
-	.category { scroll-margin-top: 112px; }
+@media (max-width: 480px) {
 	main, .foot { padding-left: 16px; padding-right: 16px; }
-	.intro { padding: 32px 0; }
-	.intro h1 { font-size: 28px; }
+	main { padding-top: 24px; }
 	/* name and buttons on one line, the description under both */
-	.project { grid-template-areas: "name source run" "about about about"; column-gap: 12px; }
+	.project { grid-template-areas: "name source run" "about about about"; }
 	.source { padding: 12px 0; }
 	.project summary { padding: 4px 0; }
 }

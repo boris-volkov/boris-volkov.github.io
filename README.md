@@ -30,9 +30,10 @@ CSS: no frameworks, no build step, nothing to install.
 - **Nothing to run in a browser?** Leave out the `run` link and point the
   name at the source. When "open" is the wrong verb, change the word: Go
   Station says "Download".
-- **A new category** is a copy of a whole `<section class="category">`, plus
-  a link in the `<nav>` at the top. `data-dir` is the name of its folder in
-  `Documents\GitHub`. There is no Essays section until there is an essay.
+- **A new category** is a copy of a whole `<section class="category">`, put
+  in whichever `<div class="column">` is shorter. `data-dir` is the name of
+  its folder in `Documents\GitHub`. There is no Essays section until there
+  is an essay.
 
 ## Things that will bite you
 
