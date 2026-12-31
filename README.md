@@ -32,6 +32,10 @@ CSS: no frameworks, no build step, nothing to install.
   Station says "Download".
 - **One of the most important ones?** Use `class="project starred"` and it
   gets a gold star. Put it at the top of its category, above the rest.
+- **Needs something special?** Put it after the name, inside the `<h3>`:
+  `<span class="needs">Desktop only</span>`. It shows in small red text. In
+  use so far: Desktop only, Windows only, Needs a drawing tablet, Needs a
+  MIDI keyboard.
 - **A new category** is a copy of a whole `<section class="category">`, put
   in whichever `<div class="column">` is shorter. `data-dir` is the name of
   its folder in `Documents\GitHub`. Give it an underline colour next to the
