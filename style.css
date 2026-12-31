@@ -4,7 +4,7 @@
 h1.brand { margin: 0; }
 h1.brand:hover { color: inherit; }
 
-main, .foot { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
 /* Two columns, filled by hand in index.html so that they come out level. */
 main {
@@ -64,9 +64,6 @@ main {
 .source { grid-area: source; font-size: 13px; }
 .run    { grid-area: run; }
 
-.foot { padding-bottom: 32px; font-size: 13px; }
-.foot p { margin: 0; }
-
 @media (max-width: 860px) {
 	main { grid-template-columns: minmax(0, 1fr); }
 	/* one list, with math and art still first */
@@ -74,7 +71,7 @@ main {
 	#music { order: 1; }
 }
 @media (max-width: 480px) {
-	main, .foot { padding-left: 16px; padding-right: 16px; }
+	main { padding-left: 16px; padding-right: 16px; }
 	main { padding-top: 24px; }
 	/* name and buttons on one line, the description under both */
 	.project { grid-template-areas: "name source run" "about about about"; }
