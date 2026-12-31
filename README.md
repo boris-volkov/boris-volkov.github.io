@@ -30,9 +30,12 @@ CSS: no frameworks, no build step, nothing to install.
 - **Nothing to run in a browser?** Leave out the `run` link and point the
   name at the source. When "open" is the wrong verb, change the word: Go
   Station says "Download".
+- **One of the most important ones?** Use `class="project starred"` and it
+  gets a gold star.
 - **A new category** is a copy of a whole `<section class="category">`, put
   in whichever `<div class="column">` is shorter. `data-dir` is the name of
-  its folder in `Documents\GitHub`. There is no Essays section until there
+  its folder in `Documents\GitHub`. Give it an underline colour next to the
+  others in `style.css`. There is no Essays section until there
   is an essay.
 
 ## Things that will bite you
