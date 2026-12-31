@@ -31,7 +31,7 @@ CSS: no frameworks, no build step, nothing to install.
   name at the source. When "open" is the wrong verb, change the word: Go
   Station says "Download".
 - **One of the most important ones?** Use `class="project starred"` and it
-  gets a gold star.
+  gets a gold star. Put it at the top of its category, above the rest.
 - **A new category** is a copy of a whole `<section class="category">`, put
   in whichever `<div class="column">` is shorter. `data-dir` is the name of
   its folder in `Documents\GitHub`. Give it an underline colour next to the
