@@ -18,7 +18,7 @@ deliberately kept off the site, so they are skipped - the same convention
 Jekyll uses, and the reason nothing in them needs explaining.
 
 Site names and repo names differ on purpose (3d_wireframes lives in the
-repo spinning-cube), so the repo is read out of data-code rather than
+repo spinning-cube), so the repo is read out of the source link rather than
 guessed from data-name.
 """
 
@@ -38,7 +38,7 @@ if os.name == "nt":
 
 class Reader(HTMLParser):
     """Walks the markup keeping track of which directory it is inside,
-    so a nested <li data-dir=...> yields a path like programming/examples."""
+    so a nested <section data-dir=...> yields a path like programming/examples."""
 
     def __init__(self):
         super().__init__()
@@ -51,6 +51,9 @@ class Reader(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        kind = a.get("class", "").split()[:1]
+        if tag == "a" and self.files and kind in (["run"], ["source"]):
+            self.files[-1][kind[0]] = a.get("href")
         d = a.get("data-dir")
         if d:
             self.stack.append((tag, d))
@@ -76,7 +79,7 @@ def read_site():
 
 
 def repo_of(p):
-    m = re.match(r"https://github\.com/boris-volkov/([^/]+)", p.get("data-code", ""))
+    m = re.match(r"https://github\.com/boris-volkov/([^/]+)", (p.get("source") or ""))
     return m.group(1) if m else None
 
 
@@ -171,15 +174,15 @@ def check_links(site):
         return code
 
     for p in site.files:
-        for kind in ("data-run", "data-code"):
+        for kind in ("run", "source"):
             url = p.get(kind)
             if not url:
                 continue
             code = status(url)
             mark = f"{GREEN}ok{OFF}" if code == 200 else f"{RED}{code}{OFF}"
-            print(f"  {mark:<12} {p['data-name']:<20} {DIM}{kind[5:]}: {url}{OFF}")
+            print(f"  {mark:<12} {p['data-name']:<20} {DIM}{kind}: {url}{OFF}")
             if code != 200:
-                problems.append(f"{p['data-name']}: {kind[5:]} -> {url} returned {code}")
+                problems.append(f"{p['data-name']}: {kind} -> {url} returned {code}")
     return problems
 
 

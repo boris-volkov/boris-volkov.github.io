@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Design · Boris Volkov</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Boris Volkov">
+<meta name="description" content="The colours, type, layout and controls shared by the programs on this site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234F5B32'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='600' font-size='36' fill='%23FBF8F2'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/design/base.css">
+<link rel="stylesheet" href="/design/design.css">
+</head>
+<body>
+
+<header class="topbar">
+	<a class="brand" href="/">Boris Volkov</a>
+	<div class="end"><a class="btn" href="/design/base.css">base.css</a></div>
+</header>
+
+<main>
+
+<h1>How these pages are designed</h1>
+<p class="lead">Each program here is its own thing, with its own repository. They should
+still feel like they came off the same desk: warm paper, dark ink, one olive
+accent, and controls that stay out of the way of whatever you came to look at.</p>
+<p>The look comes from two pages, <a href="/spinning-cube/">Still Life</a> and the
+<a href="/concept_map/">Mathematics Concept Atlas</a>. Everything below is drawn with
+the shared stylesheet, so this page changes when the stylesheet does.</p>
+
+<section>
+<h2>Using it</h2>
+<p>Put these in the page's <code>&lt;head&gt;</code>, with the program's own stylesheet after them.</p>
+<pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="/design/base.css"&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+<p>In the program's stylesheet, name colours by their variable and not by their hex
+value. A program that has to work when downloaded on its own can carry a copy of
+<code>base.css</code> instead of linking to it.</p>
+</section>
+
+<section>
+<h2>Colour</h2>
+<p>Surfaces get lighter as they come towards you: ground, then panel, then field.
+That step does the work that shadows do elsewhere, so shadows are only for things
+that really float, such as a menu or a dialog.</p>
+<div class="cols">
+	<ul class="swatches">
+		<li><i style="background:var(--ground)"></i><code>--ground</code><span>The page, or the area around a canvas</span></li>
+		<li><i style="background:var(--panel)"></i><code>--panel</code><span>Top bar, sidebars, grouped lists</span></li>
+		<li><i style="background:var(--field)"></i><code>--field</code><span>Anything you press or type into</span></li>
+		<li><i style="background:var(--sel)"></i><code>--sel</code><span>The selected or switched-on item</span></li>
+		<li><i style="background:var(--line)"></i><code>--line</code><span>Borders and dividers</span></li>
+		<li><i style="background:var(--line-2)"></i><code>--line-2</code><span>The same borders under the pointer</span></li>
+	</ul>
+	<ul class="swatches">
+		<li><i style="background:var(--ink)"></i><code>--ink</code><span>Text and icons</span></li>
+		<li><i style="background:var(--muted)"></i><code>--muted</code><span>Secondary text, never smaller than 12px</span></li>
+		<li><i style="background:var(--accent)"></i><code>--accent</code><span>Main action, links, focus, slider fill</span></li>
+		<li><i style="background:var(--accent-deep)"></i><code>--accent-deep</code><span>The accent under the pointer</span></li>
+		<li><i style="background:var(--danger)"></i><code>--danger</code><span>Deleting, and errors</span></li>
+	</ul>
+</div>
+<p>There is one accent. Solid olive means either the main action or the current
+choice in a segmented control, and nothing else.</p>
+
+<h3>Colours that mean something</h3>
+<p>For axes, data series and kinds of thing. They belong in the picture and its key,
+and never on a button for decoration. Pair each with a label or a shape, so that
+nothing depends on telling two hues apart.</p>
+<ul class="meaning">
+		<li style="background:var(--red-fill);border-color:var(--red);color:var(--red)">Red</li>
+		<li style="background:var(--gold-fill);border-color:var(--gold);color:var(--gold)">Gold</li>
+		<li style="background:var(--green-fill);border-color:var(--green);color:var(--green)">Green</li>
+		<li style="background:var(--blue-fill);border-color:var(--blue);color:var(--blue)">Blue</li>
+		<li style="background:var(--violet-fill);border-color:var(--violet);color:var(--violet)">Violet</li>
+</ul>
+</section>
+
+<section>
+<h2>Type</h2>
+<p>Inter for everything you read. JetBrains Mono for things that are typed or
+measured: numbers that change, coordinates, code, keys. Nothing else is monospaced.</p>
+<table>
+	<tr><th scope="col">Use</th><th scope="col">Size and weight</th><th scope="col">Looks like</th></tr>
+	<tr><td>Page heading</td><td class="num">34 / 600</td><td style="font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15">Pass-alive shapes</td></tr>
+	<tr><td>Section heading</td><td class="num">19 / 600</td><td style="font-size:19px;font-weight:600;letter-spacing:-.01em">Six stones</td></tr>
+	<tr><td>Name of the program</td><td class="num">15 / 600</td><td style="font-size:15px;font-weight:600">Still Life</td></tr>
+	<tr><td>Text</td><td class="num">14 / 400</td><td>Drag to orbit, scroll to zoom.</td></tr>
+	<tr><td>Controls, panel titles</td><td class="num">13 / 400, 600</td><td style="font-size:13px">Reset view</td></tr>
+	<tr><td>Notes and readouts</td><td class="num">12 / 400</td><td class="num" style="font-size:12px">x 0.90 &nbsp;y 0.00 &nbsp;z 0.30</td></tr>
+</table>
+<p>Sentence case throughout: no capitals-only labels, no spaced-out letters.
+Nothing is smaller than 12px.</p>
+</section>
+
+<section>
+<h2>Layout</h2>
+<p>A program gives the screen to its picture. Around it go at most three things,
+always in the same places.</p>
+<div class="frame" role="img" aria-label="A top bar across the page, the canvas below it on the left, and a panel of controls on the right.">
+	<div class="f-bar">Top bar</div>
+	<div class="f-stage">The picture</div>
+	<div class="f-side">Controls</div>
+</div>
+<ul>
+	<li><strong>Top bar</strong>, 52px. The program's icon and name on the left,
+	    linking back to the front page. Actions on the whole document on the right,
+	    the main one last.</li>
+	<li><strong>Controls</strong> in a panel about 340px wide, on the right, split
+	    into titled groups by a single line. On a phone it goes under the picture.</li>
+	<li><strong>The picture</strong> fills the rest. A few view switches may sit on its
+	    top left corner, and a one-line hint along the bottom.</li>
+</ul>
+<p>A page for reading is a single column instead, with lines of about 65 characters.
+Spacing goes in steps of 4: 8 inside a group, 16 around it, 24 between columns, 40
+or more between sections. Corners are 8px, or 6px inside something already rounded.</p>
+</section>
+
+<section>
+<h2>Controls</h2>
+<div class="panel demo">
+	<div class="topbar">
+		<span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Still Life</span>
+		<div class="end">
+			<button class="btn icon" type="button" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+			<button class="btn" type="button">Save setup</button>
+			<button class="btn primary" type="button">Export image</button>
+		</div>
+	</div>
+	<div class="demo-body">
+		<div class="row">
+			<div class="seg" role="group" aria-label="Display mode">
+				<button type="button" aria-pressed="true">Shaded</button>
+				<button type="button" aria-pressed="false">Wireframe</button>
+			</div>
+			<button class="btn" type="button" aria-pressed="true" data-toggle>Grid</button>
+			<button class="btn" type="button" aria-pressed="false" data-toggle>Axes</button>
+			<button class="btn danger" type="button">Delete</button>
+			<button class="btn" type="button" disabled>Redo</button>
+		</div>
+		<h3 class="panel-title">Lamp</h3>
+		<div class="row">
+			<label class="slide">Height <input type="range" min="0" max="10" step="0.1" value="6.4" id="h"></label>
+			<input class="field num" type="number" min="0" max="10" step="0.1" value="6.4" id="hn" aria-label="Height, exact">
+			<select class="field" aria-label="Kind of lamp"><option>Point light</option><option>Window</option></select>
+			<label><input type="checkbox" checked> Shadows</label>
+		</div>
+		<p class="note"><kbd>L</kbd> shaded or wireframe &nbsp; <kbd>G</kbd> grid &nbsp; <kbd>Ctrl</kbd> <kbd>Z</kbd> undo</p>
+	</div>
+</div>
+<ul>
+	<li>At most one main action, in solid olive, in view. Other buttons are quiet.</li>
+	<li>A slider has its number beside it, and the number can be typed.</li>
+	<li>Switched on is <code>--sel</code>. One choice out of a few is a segmented control.</li>
+	<li>Every control works from the keyboard, shows its focus ring, and is at least
+	    44px tall under a finger.</li>
+	<li>Icons are drawn as lines of one weight. An icon alone has a name for screen readers.</li>
+</ul>
+</section>
+
+<section>
+<h2>Words</h2>
+<ul>
+	<li>Name programs in plain words with capitals: Pass-Alive Shapes, not <code>pass_alive</code>.</li>
+	<li>A button says what it does: Export image, Reset view, Clear board.</li>
+	<li>Say what a thing is before what is clever about it.</li>
+	<li>A hint is one line. If it needs more, the control needs work.</li>
+</ul>
+</section>
+
+<section>
+<h2>Where pages may differ</h2>
+<p>The bars, panels and controls are shared. The picture belongs to the program, and
+can use any colour it needs: a fractal, a go board and a lit still life should not
+all be beige.</p>
+<ul>
+	<li><strong>The Atlas</strong> keeps Verdana, which stays legible when the map is
+	    zoomed far out, and its square cards.</li>
+	<li><strong>Math Arcade</strong> has its own domain and its own look.</li>
+	<li><strong>Dark surroundings</strong> are fine where the picture needs them. The
+	    controls stay on paper.</li>
+</ul>
+</section>
+
+</main>
+
+<script>
+/* Only so that the samples above behave like the real thing. */
+document.querySelectorAll('.seg').forEach(function (s) {
+	s.addEventListener('click', function (e) {
+		if (e.target.tagName !== 'BUTTON') return;
+		s.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === e.target); });
+	});
+});
+document.querySelectorAll('[data-toggle]').forEach(function (b) {
+	b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+});
+var h = document.getElementById('h'), n = document.getElementById('hn');
+h.addEventListener('input', function () { n.value = h.value; });
+n.addEventListener('input', function () { h.value = n.value; });
+</script>
+</body>
+</html>

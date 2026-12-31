@@ -1,403 +1,344 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>boris_volkov</title>
+<title>Boris Volkov</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Boris Volkov">
-<meta name="description" content="Programs for practicing math, music, chess and go. Every project can be run and its source read.">
-
-<!-- Set the theme before first paint so a returning visitor who chose the
-     light look never sees a dark flash. Also marks the document as scripted,
-     which is what hides the plain list below in favour of the terminal. -->
-<script>
-(function () {
-	try {
-		var t = localStorage.getItem('bv-theme');
-		if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-	} catch (e) {}
-	document.documentElement.className = 'js';
-})();
-</script>
-
+<meta name="description" content="Programs for practicing math, music, chess and go. Every project comes with its source.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234F5B32'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='600' font-size='36' fill='%23FBF8F2'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/design/base.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     The content.
+<header class="topbar">
+	<a class="brand" href="/">Boris Volkov</a>
+	<nav aria-label="Categories">
+		<a href="#art">Art</a>
+		<a href="#games">Games</a>
+		<a href="#math">Math</a>
+		<a href="#music">Music</a>
+		<a href="#programming">Programming</a>
+	</nav>
+	<div class="end"><a class="btn" href="https://github.com/boris-volkov">GitHub</a></div>
+</header>
 
-     This mirrors Documents\GitHub on my machine: one <section> per
-     category folder, one <li> per project. An <li> carrying data-dir
-     is itself a directory and may hold its own <ul>, so the nesting
-     goes as deep as the folder does. terminal.js reads these nodes
-     into a virtual filesystem and then hides this list. With JavaScript off it stays visible and the
-     page still works — so this markup, not the script, is the source of
-     truth. To add a project, add an <li> here and nothing else.
+<main>
 
-       data-name     the filename it appears under
-       data-summary  the short line beside it in `ls`
-       data-tech     what it is written in
-       data-run      where it runs — its presence makes the file
-                     executable (green, marked *, `./name` works)
-       data-run-label  verb for the run button, when "run" is wrong
-       data-code     where the source is
-     ═══════════════════════════════════════════════════════════════ -->
-<main id="source">
+<div class="intro">
+	<h1>Programs for practicing things worth practicing</h1>
+	<p>Math, music, chess, and the game of go. Most of these run right here in
+	   the browser, a few are for downloading or building, and every one comes
+	   with its source.</p>
+</div>
 
-<h1>boris_volkov</h1>
-<p>Programs for practicing things worth practicing &mdash; math, music,
-   chess, and the game of go. Mostly C, C++ and JavaScript.</p>
+<!-- One <section data-dir> per category folder in Documents\GitHub, one
+     <li class="project"> per project. How to add one is in README.md. -->
 
-<!-- The categories are the folders in Documents\GitHub, in the order `ls`
-     puts them. Underscore-prefixed folders there (_archive, _external,
-     _reference) are the ones deliberately not on the site. -->
-<section data-dir="art" data-desc="drawn by arithmetic">
-	<h2>art</h2>
-	<ul>
+<section data-dir="art" id="art" class="category">
+	<header>
+		<h2>Art</h2>
+		<p>Drawn by arithmetic</p>
+	</header>
+	<div>
+	<ul class="panel">
 
-		<li data-name="3d_wireframes"
-		    data-summary="rotating solids, drawn from scratch"
-		    data-tech="c"
-		    data-run="/spinning-cube/"
-		    data-code="https://github.com/boris-volkov/spinning-cube">
-			<h3>3d_wireframes</h3>
-			<p>Rotating wireframe solids, projected and drawn from scratch &mdash; no 3D library.</p>
+		<li class="project" data-name="juggler">
+			<h3 class="name"><a href="/juggler/">Juggler</a></h3>
+			<details><summary>A figure-8 cascade under real gravity</summary>
+				<p>A juggler reduced to its mathematics: two paddles for hands, each riding a loop, and every throw a gravity parabola that leaves one loop tangentially and lands tangentially on the other. In a cascade the flights and the carries close into a figure-8.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/juggler" aria-label="Source of Juggler">Source</a>
+			<a class="run btn" href="/juggler/" aria-label="Open Juggler">Open</a>
 		</li>
 
-		<li data-name="juggler"
-		    data-summary="a figure-8 cascade under real gravity"
-		    data-tech="javascript"
-		    data-run="/juggler/"
-		    data-code="https://github.com/boris-volkov/juggler">
-			<h3>juggler</h3>
-			<p>A juggler reduced to its mathematics: two paddles for hands, each riding a loop, and every throw a gravity parabola that leaves one loop tangentially and lands tangentially on the other. In a cascade the flights and the carries close into a figure-8.</p>
+		<li class="project" data-name="perfect_pencil">
+			<h3 class="name"><a href="/perfect-pencil/">Perfect Pencil</a></h3>
+			<details><summary>A tilting pencil, and drawing drills</summary>
+				<p>A pencil and eraser for a pen tablet, whose marks come from the shape of the sharpened tip as it tilts and presses on the page. The practice mode grades lines, curves, ellipses, cubes in perspective, gradients, lettering, and shapes to copy or mirror, and says what was off about each one.</p></details>
+			<span class="tech">JavaScript &middot; WebGL2</span>
+			<a class="source" href="https://github.com/boris-volkov/perfect-pencil" aria-label="Source of Perfect Pencil">Source</a>
+			<a class="run btn" href="/perfect-pencil/" aria-label="Open Perfect Pencil">Open</a>
 		</li>
 
-		<li data-name="perfect_pencil"
-		    data-summary="a tilting pencil, and drawing drills"
-		    data-tech="javascript &middot; webgl2"
-		    data-run="/perfect-pencil/"
-		    data-code="https://github.com/boris-volkov/perfect-pencil">
-			<h3>perfect_pencil</h3>
-			<p>A pencil and eraser for a pen tablet, whose marks come from the shape of the sharpened tip as it tilts and presses on the page. The practice mode grades lines, curves, ellipses, cubes in perspective, gradients, lettering, and shapes to copy or mirror, and says what was off about each one.</p>
-		</li>
-
-	</ul>
-</section>
-
-<!-- Empty on purpose: the category exists before the writing does. -->
-<section data-dir="essays" data-desc="nothing here yet">
-	<h2>essays</h2>
-	<ul>
-	</ul>
-</section>
-
-<section data-dir="games" data-desc="things to play">
-	<h2>games</h2>
-	<ul>
-
-		<li data-name="chess_trainer"
-		    data-summary="positions to play against Leela"
-		    data-tech="c &middot; leela"
-		    data-code="https://github.com/boris-volkov/chess_trainer">
-			<h3>chess_trainer</h3>
-			<p>A training program built on the Leela engine: play positions against a tuned opponent instead of a wall.</p>
-		</li>
-
-		<li data-name="chess_viewer"
-		    data-summary="plays through PGNs, no commentary"
-		    data-tech="c &middot; sdl2"
-		    data-code="https://github.com/boris-volkov/chess_viewer">
-			<h3>chess_viewer</h3>
-			<p>A minimal PGN viewer that plays through games on its own. After Willy Hendriks in <em>Move First, Think Later</em>: looking for good moves may not have to be guided by language, so this shows you chess without any.</p>
-		</li>
-
-		<li data-name="fifteen_puzzle"
-		    data-summary="the classic sliding puzzle"
-		    data-tech="javascript"
-		    data-run="/fifteen_puzzle/"
-		    data-code="https://github.com/boris-volkov/fifteen_puzzle">
-			<h3>fifteen_puzzle</h3>
-			<p>The classic fifteen-piece slide. Arrows or WASD; backtick throws a hundred random moves at it so you have something to undo.</p>
-		</li>
-
-		<li data-name="go_station"
-		    data-summary="play go on OGS with a controller"
-		    data-tech="c++ &middot; sdl2 &middot; windows"
-		    data-run="https://github.com/boris-volkov/go_station/releases/latest"
-		    data-run-label="download"
-		    data-code="https://github.com/boris-volkov/go_station">
-			<h3>go_station</h3>
-			<p>Play go on OGS from the desktop with a game controller: correspondence games, challenges, KataGo analysis, and ~13,700 professional games to study.</p>
-		</li>
-
-		<li data-name="sixteen_puzzle"
-		    data-summary="a sliding puzzle with no gap"
-		    data-tech="javascript"
-		    data-run="/sixteen_puzzle/"
-		    data-code="https://github.com/boris-volkov/sixteen_puzzle">
-			<h3>sixteen_puzzle</h3>
-			<p>The sliding puzzle with no empty square. It slides because the edges wrap &mdash; and to scramble at all, they wrap with a flip, like a M&ouml;bius strip.</p>
+		<li class="project" data-name="3d_wireframes">
+			<h3 class="name"><a href="/spinning-cube/">Still Life</a></h3>
+			<details><summary>A lighting studio for drawing practice</summary>
+				<p>Set simple solids on a table, move the lamp, and study where the light falls. A value scale reads the tone under the pointer, a viewfinder frames the picture, and everything can be stripped back to its wireframe.</p></details>
+			<span class="tech">JavaScript &middot; WebGL2</span>
+			<a class="source" href="https://github.com/boris-volkov/spinning-cube" aria-label="Source of Still Life">Source</a>
+			<a class="run btn" href="/spinning-cube/" aria-label="Open Still Life">Open</a>
 		</li>
 
 	</ul>
+	</div>
 </section>
 
-<section data-dir="math" data-desc="the reason for the rest of it">
-	<h2>math</h2>
-	<ul>
+<section data-dir="games" id="games" class="category">
+	<header>
+		<h2>Games</h2>
+		<p>Things to play</p>
+	</header>
+	<div>
+	<ul class="panel">
 
-		<li data-name="box_plots"
-		    data-summary="the shape a box plot hides"
-		    data-tech="javascript"
-		    data-run="/box_plots/"
-		    data-code="https://github.com/boris-volkov/box_plots">
-			<h3>box_plots</h3>
-			<p>Drag the quartiles and the median, and a few hundred numbers rearrange themselves underneath to fit. Every histogram it draws has exactly the box plot above it &mdash; which is the trouble with box plots, since the same five numbers cover a bimodal heap and a flat spread alike.</p>
+		<li class="project" data-name="chess_trainer">
+			<h3 class="name"><a href="https://github.com/boris-volkov/chess_trainer">Chess Trainer</a></h3>
+			<details><summary>Positions to play against Leela</summary>
+				<p>A training program built on the Leela engine: play positions against a tuned opponent instead of a wall.</p></details>
+			<span class="tech">C &middot; Leela</span>
+			<a class="source" href="https://github.com/boris-volkov/chess_trainer" aria-label="Source of Chess Trainer">Source</a>
 		</li>
 
-		<li data-name="concept_map"
-		    data-summary="what every idea is built on"
-		    data-tech="javascript &middot; mathml"
-		    data-run="/concept_map/"
-		    data-code="https://github.com/boris-volkov/concept_map">
-			<h3>concept_map</h3>
-			<p>School mathematics from counting to calculus, as a map you can zoom around. Open a domain and it unfolds into topics, and a topic into its axioms, definitions and theorems, each joined by arrows to what it builds on. Click a concept and everything underneath it lights up &mdash; adding fractions runs back through the least common multiple all the way to counting.</p>
+		<li class="project" data-name="chess_viewer">
+			<h3 class="name"><a href="https://github.com/boris-volkov/chess_viewer">Chess Viewer</a></h3>
+			<details><summary>Plays through PGNs, no commentary</summary>
+				<p>A minimal PGN viewer that plays through games on its own. After Willy Hendriks in <em>Move First, Think Later</em>: looking for good moves may not have to be guided by language, so this shows you chess without any.</p></details>
+			<span class="tech">C &middot; SDL2</span>
+			<a class="source" href="https://github.com/boris-volkov/chess_viewer" aria-label="Source of Chess Viewer">Source</a>
 		</li>
 
-		<li data-name="fluids"
-		    data-summary="stir, fan and squeeze a fluid"
-		    data-tech="javascript &middot; webgl2"
-		    data-run="/fluids/"
-		    data-code="https://github.com/boris-volkov/fluids">
-			<h3>fluids</h3>
-			<p>A fluid seen from above that you can stir, blow fans through, squeeze with pressure zones and box in with walls and windows, drawn by up to 150,000 particles that start out as an even grid. Every way the grid gets stretched, folded and wound into spirals is something the flow did.</p>
+		<li class="project" data-name="fifteen_puzzle">
+			<h3 class="name"><a href="/fifteen_puzzle/">Fifteen Puzzle</a></h3>
+			<details><summary>The classic sliding puzzle</summary>
+				<p>The classic fifteen-piece slide. Arrows or WASD; backtick throws a hundred random moves at it so you have something to undo.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/fifteen_puzzle" aria-label="Source of Fifteen Puzzle">Source</a>
+			<a class="run btn" href="/fifteen_puzzle/" aria-label="Open Fifteen Puzzle">Open</a>
 		</li>
 
-		<li data-name="game_of_life"
-		    data-summary="Conway's cellular automaton"
-		    data-tech="javascript"
-		    data-run="/game_of_life/"
-		    data-code="https://github.com/boris-volkov/game_of_life">
-			<h3>game_of_life</h3>
-			<p>Conway's Game of Life, the most famous of the cellular automata. Every cell lives or dies by how crowded its neighbourhood is, and out of those few rules come gliders, blinkers and patterns that never settle.</p>
+		<li class="project" data-name="go_station">
+			<h3 class="name"><a href="https://github.com/boris-volkov/go_station/releases/latest">Go Station</a></h3>
+			<details><summary>Play go on OGS with a controller</summary>
+				<p>Play go on OGS from the desktop with a game controller: correspondence games, challenges, KataGo analysis, and ~13,700 professional games to study.</p></details>
+			<span class="tech">C++ &middot; SDL2 &middot; Windows</span>
+			<a class="source" href="https://github.com/boris-volkov/go_station" aria-label="Source of Go Station">Source</a>
+			<a class="run btn" href="https://github.com/boris-volkov/go_station/releases/latest" aria-label="Download Go Station">Download</a>
 		</li>
 
-		<li data-name="mandelbrot_set"
-		    data-summary="click anywhere and keep zooming"
-		    data-tech="javascript"
-		    data-run="/mandelbrot_set/"
-		    data-code="https://github.com/boris-volkov/mandelbrot_set">
-			<h3>mandelbrot_set</h3>
-			<p>Click anywhere on the fractal to zoom, and keep zooming &mdash; spirals, trees and galaxies all the way down, out of one tame quadratic equation.</p>
-		</li>
-
-		<li data-name="math_arcade"
-		    data-summary="arithmetic drills, arcade-style"
-		    data-tech="javascript"
-		    data-run="https://matharcade.io/"
-		    data-code="https://github.com/boris-volkov/MathArcade">
-			<h3>math_arcade</h3>
-			<p>Arcade-style drills for arithmetic fluency. Its own domain, its own cabinet.</p>
-		</li>
-
-		<li data-name="pass_alive"
-		    data-summary="go shapes that cannot be killed"
-		    data-tech="javascript &middot; python"
-		    data-run="/pass_alive/"
-		    data-code="https://github.com/boris-volkov/pass_alive">
-			<h3>pass_alive</h3>
-			<p>Every arrangement of stones in Go that stays alive even if its owner passes forever and the opponent plays on unopposed &mdash; worked out exhaustively to twelve stones. There are 74,686 of them, but only 1,819 are anything more than a smaller living shape with a spare stone stuck on. Being unkillable costs six stones in the corner, eight on the edge, ten in the middle: two stones for every board edge you can lean on.</p>
-		</li>
-
-		<li data-name="sets_playground"
-		    data-summary="set operations you can see"
-		    data-tech="javascript"
-		    data-run="/sets/"
-		    data-code="https://github.com/boris-volkov/sets">
-			<h3>sets_playground</h3>
-			<p>A visual explorer for set operations &mdash; unions, intersections and complements you can see.</p>
-		</li>
-
-		<li data-name="the_princess_test"
-		    data-summary="a logic puzzle in six tests"
-		    data-tech="javascript"
-		    data-run="/the_princess_test/"
-		    data-code="https://github.com/boris-volkov/the_princess_test">
-			<h3>the_princess_test</h3>
-			<p>A logic puzzle found in a book and built into a program: learn the rules of a number game, then try to pass the six tests. Expect it to take hours.</p>
+		<li class="project" data-name="sixteen_puzzle">
+			<h3 class="name"><a href="/sixteen_puzzle/">Sixteen Puzzle</a></h3>
+			<details><summary>A sliding puzzle with no gap</summary>
+				<p>The sliding puzzle with no empty square. It slides because the edges wrap &mdash; and to scramble at all, they wrap with a flip, like a M&ouml;bius strip.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/sixteen_puzzle" aria-label="Source of Sixteen Puzzle">Source</a>
+			<a class="run btn" href="/sixteen_puzzle/" aria-label="Open Sixteen Puzzle">Open</a>
 		</li>
 
 	</ul>
+	</div>
 </section>
 
-<section data-dir="music" data-desc="for a MIDI keyboard">
-	<h2>music</h2>
-	<ul>
+<section data-dir="math" id="math" class="category">
+	<header>
+		<h2>Math</h2>
+		<p>The reason for the rest of it</p>
+	</header>
+	<div>
+	<ul class="panel">
 
-		<li data-name="music_theory"
-		    data-summary="ear training over a MIDI keyboard"
-		    data-tech="javascript &middot; web_midi"
-		    data-run="/music/"
-		    data-code="https://github.com/boris-volkov/music">
-			<h3>music_theory</h3>
-			<p>Ear and theory training that listens to a MIDI keyboard plugged into the browser.</p>
+		<li class="project" data-name="box_plots">
+			<h3 class="name"><a href="/box_plots/">Box Plots</a></h3>
+			<details><summary>The shape a box plot hides</summary>
+				<p>Drag the quartiles and the median, and a few hundred numbers rearrange themselves underneath to fit. Every histogram it draws has exactly the box plot above it &mdash; which is the trouble with box plots, since the same five numbers cover a bimodal heap and a flat spread alike.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/box_plots" aria-label="Source of Box Plots">Source</a>
+			<a class="run btn" href="/box_plots/" aria-label="Open Box Plots">Open</a>
 		</li>
 
-		<li data-name="piano_visualizer"
-		    data-summary="watch what your hands are doing"
-		    data-tech="javascript &middot; web_midi"
-		    data-run="/piano-visualizer/"
-		    data-code="https://github.com/boris-volkov/piano-visualizer">
-			<h3>piano_visualizer</h3>
-			<p>Watch what your hands are doing: live visualisation of a MIDI keyboard as you play it.</p>
+		<li class="project" data-name="fluids">
+			<h3 class="name"><a href="/fluids/">Fluids</a></h3>
+			<details><summary>Stir, fan and squeeze a fluid</summary>
+				<p>A fluid seen from above that you can stir, blow fans through, squeeze with pressure zones and box in with walls and windows, drawn by up to 150,000 particles that start out as an even grid. Every way the grid gets stretched, folded and wound into spirals is something the flow did.</p></details>
+			<span class="tech">JavaScript &middot; WebGL2</span>
+			<a class="source" href="https://github.com/boris-volkov/fluids" aria-label="Source of Fluids">Source</a>
+			<a class="run btn" href="/fluids/" aria-label="Open Fluids">Open</a>
+		</li>
+
+		<li class="project" data-name="game_of_life">
+			<h3 class="name"><a href="/game_of_life/">Game of Life</a></h3>
+			<details><summary>Conway's cellular automaton</summary>
+				<p>Conway's Game of Life, the most famous of the cellular automata. Every cell lives or dies by how crowded its neighbourhood is, and out of those few rules come gliders, blinkers and patterns that never settle.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/game_of_life" aria-label="Source of Game of Life">Source</a>
+			<a class="run btn" href="/game_of_life/" aria-label="Open Game of Life">Open</a>
+		</li>
+
+		<li class="project" data-name="mandelbrot_set">
+			<h3 class="name"><a href="/mandelbrot_set/">Mandelbrot Set</a></h3>
+			<details><summary>Click anywhere and keep zooming</summary>
+				<p>Click anywhere on the fractal to zoom, and keep zooming &mdash; spirals, trees and galaxies all the way down, out of one tame quadratic equation.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/mandelbrot_set" aria-label="Source of Mandelbrot Set">Source</a>
+			<a class="run btn" href="/mandelbrot_set/" aria-label="Open Mandelbrot Set">Open</a>
+		</li>
+
+		<li class="project" data-name="math_arcade">
+			<h3 class="name"><a href="https://matharcade.io/">Math Arcade</a></h3>
+			<details><summary>Arithmetic drills, arcade-style</summary>
+				<p>Arcade-style drills for arithmetic fluency. Its own domain, its own cabinet.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/MathArcade" aria-label="Source of Math Arcade">Source</a>
+			<a class="run btn" href="https://matharcade.io/" aria-label="Open Math Arcade">Open</a>
+		</li>
+
+		<li class="project" data-name="concept_map">
+			<h3 class="name"><a href="/concept_map/">Mathematics Concept Atlas</a></h3>
+			<details><summary>What every idea is built on</summary>
+				<p>School mathematics from counting to calculus, as a map you can zoom around. Open a domain and it unfolds into topics, and a topic into its axioms, definitions and theorems, each joined by arrows to what it builds on. Click a concept and everything underneath it lights up &mdash; adding fractions runs back through the least common multiple all the way to counting.</p></details>
+			<span class="tech">JavaScript &middot; MathML</span>
+			<a class="source" href="https://github.com/boris-volkov/concept_map" aria-label="Source of Mathematics Concept Atlas">Source</a>
+			<a class="run btn" href="/concept_map/" aria-label="Open Mathematics Concept Atlas">Open</a>
+		</li>
+
+		<li class="project" data-name="pass_alive">
+			<h3 class="name"><a href="/pass_alive/">Pass-Alive Shapes</a></h3>
+			<details><summary>Go shapes that cannot be killed</summary>
+				<p>Every arrangement of stones in Go that stays alive even if its owner passes forever and the opponent plays on unopposed &mdash; worked out exhaustively to twelve stones. There are 74,686 of them, but only 1,819 are anything more than a smaller living shape with a spare stone stuck on. Being unkillable costs six stones in the corner, eight on the edge, ten in the middle: two stones for every board edge you can lean on.</p></details>
+			<span class="tech">JavaScript &middot; Python</span>
+			<a class="source" href="https://github.com/boris-volkov/pass_alive" aria-label="Source of Pass-Alive Shapes">Source</a>
+			<a class="run btn" href="/pass_alive/" aria-label="Open Pass-Alive Shapes">Open</a>
+		</li>
+
+		<li class="project" data-name="the_princess_test">
+			<h3 class="name"><a href="/the_princess_test/">The Princess Test</a></h3>
+			<details><summary>A logic puzzle in six tests</summary>
+				<p>A logic puzzle found in a book and built into a program: learn the rules of a number game, then try to pass the six tests. Expect it to take hours.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/the_princess_test" aria-label="Source of The Princess Test">Source</a>
+			<a class="run btn" href="/the_princess_test/" aria-label="Open The Princess Test">Open</a>
+		</li>
+
+		<li class="project" data-name="sets_playground">
+			<h3 class="name"><a href="/sets/">Sets Playground</a></h3>
+			<details><summary>Set operations you can see</summary>
+				<p>A visual explorer for set operations &mdash; unions, intersections and complements you can see.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/sets" aria-label="Source of Sets Playground">Source</a>
+			<a class="run btn" href="/sets/" aria-label="Open Sets Playground">Open</a>
 		</li>
 
 	</ul>
+	</div>
 </section>
 
-<section data-dir="programming" data-desc="how the machine works">
-	<h2>programming</h2>
-	<ul>
+<section data-dir="music" id="music" class="category">
+	<header>
+		<h2>Music</h2>
+		<p>For a MIDI keyboard</p>
+	</header>
+	<div>
+	<ul class="panel">
 
-		<!-- A directory inside a directory; cd into it like any other. -->
-		<li data-dir="examples" data-desc="small programs to read">
-			<h3>examples</h3>
-			<ul>
-
-				<li data-name="chaos_graph"
-				    data-summary="the bifurcation diagram, plotted"
-				    data-tech="python &middot; matplotlib"
-				    data-code="https://github.com/boris-volkov/chaos_graph">
-					<h3>chaos_graph</h3>
-					<p>Plots the bifurcation diagram &mdash; orderly in places, indistinguishable from random in others, from one simple iterated rule.</p>
-				</li>
-
-				<li data-name="connect_four"
-				    data-summary="connect four in unicode blocks"
-				    data-tech="python &middot; terminal"
-				    data-code="https://github.com/boris-volkov/connect_four">
-					<h3>connect_four</h3>
-					<p>Connect four in the terminal, drawn with coloured unicode blocks. Full-screen the terminal and raise the font size and it starts to look like a real board.</p>
-				</li>
-
-				<li data-name="stock_trader"
-				    data-summary="a deliberately silly trading sim"
-				    data-tech="python &middot; terminal"
-				    data-code="https://github.com/boris-volkov/stock_trader">
-					<h3>stock_trader</h3>
-					<p>One company, ten thousand dollars, rent due monthly, coin-flip prices. At year's end it tells you what the perfect run would have earned.</p>
-				</li>
-
-			</ul>
+		<li class="project" data-name="music_theory">
+			<h3 class="name"><a href="/music/">Piano Lab</a></h3>
+			<details><summary>Ear training over a MIDI keyboard</summary>
+				<p>Ear and theory training that listens to a MIDI keyboard plugged into the browser.</p></details>
+			<span class="tech">JavaScript &middot; Web MIDI</span>
+			<a class="source" href="https://github.com/boris-volkov/music" aria-label="Source of Piano Lab">Source</a>
+			<a class="run btn" href="/music/" aria-label="Open Piano Lab">Open</a>
 		</li>
 
-		<li data-name="2d_engine"
-		    data-summary="jetpack platformer, no library"
-		    data-tech="javascript"
-		    data-run="/2d_engine/"
-		    data-code="https://github.com/boris-volkov/2d_engine">
-			<h3>2d_engine</h3>
-			<p>A little robot that jets around, jumps several times over and throws a ball. Platformer engine written straight onto a canvas, no library.</p>
-		</li>
-
-		<li data-name="LMC"
-		    data-summary="a CPU you can step through"
-		    data-tech="javascript &middot; react"
-		    data-run="/LMC/"
-		    data-code="https://github.com/boris-volkov/LMC">
-			<h3>LMC</h3>
-			<p>A working Little Man Computer. Write assembly, watch it assemble into numbered mailboxes, then step through one instruction at a time and see the accumulator and program counter move. The whole machine fits on one screen, so nothing about it is hidden.</p>
-		</li>
-
-		<li data-name="c_graphics"
-		    data-summary="rasterising with no window system"
-		    data-tech="c"
-		    data-code="https://github.com/boris-volkov/Cgraphics">
-			<h3>c_graphics</h3>
-			<p>A headless graphics library: rasterising and writing out images with no windowing system involved.</p>
-		</li>
-
-		<li data-name="handheld"
-		    data-summary="a computer built for math practice"
-		    data-tech="c++ &middot; embedded"
-		    data-code="https://github.com/boris-volkov/handheld">
-			<h3>handheld</h3>
-			<p>A purpose-built handheld computer for math practice &mdash; the hardware and the software that runs on it.</p>
+		<li class="project" data-name="piano_visualizer">
+			<h3 class="name"><a href="/piano-visualizer/">Piano Visualizer</a></h3>
+			<details><summary>Watch what your hands are doing</summary>
+				<p>Watch what your hands are doing: live visualisation of a MIDI keyboard as you play it.</p></details>
+			<span class="tech">JavaScript &middot; Web MIDI</span>
+			<a class="source" href="https://github.com/boris-volkov/piano-visualizer" aria-label="Source of Piano Visualizer">Source</a>
+			<a class="run btn" href="/piano-visualizer/" aria-label="Open Piano Visualizer">Open</a>
 		</li>
 
 	</ul>
+	</div>
 </section>
 
-<section data-file="about.txt" data-summary="what this is">
-	<h2>about.txt</h2>
-	<p>Programs for practicing things worth practicing &mdash; math, music,
-	   chess, and the game of go. Mostly C, C++ and JavaScript, and mostly
-	   written to be used rather than looked at.</p>
-	<p>The directories here are the directories on my machine. This page is
-	   a window onto that folder, so what you see is what is actually there.</p>
-	<p>Everything has two doors. The files marked * you can start right now,
-	   in this browser: type ./name or just click one. The rest you download
-	   or build. Either way the source is one command away &mdash; code
-	   &lt;name&gt; opens it.</p>
-	<p>No frameworks, no build step, no analytics, no cookie banner. This
-	   page is one HTML file, one stylesheet and one script, and the list of
-	   programs is plain markup inside the HTML.</p>
-	<p>Type help for the commands, or ls -R to print the whole tree again.</p>
+<section data-dir="programming" id="programming" class="category">
+	<header>
+		<h2>Programming</h2>
+		<p>How the machine works</p>
+	</header>
+	<div>
+	<ul class="panel">
+
+		<li class="project" data-name="2d_engine">
+			<h3 class="name"><a href="/2d_engine/">2D Engine</a></h3>
+			<details><summary>Jetpack platformer, no library</summary>
+				<p>A little robot that jets around, jumps several times over and throws a ball. Platformer engine written straight onto a canvas, no library.</p></details>
+			<span class="tech">JavaScript</span>
+			<a class="source" href="https://github.com/boris-volkov/2d_engine" aria-label="Source of 2D Engine">Source</a>
+			<a class="run btn" href="/2d_engine/" aria-label="Open 2D Engine">Open</a>
+		</li>
+
+		<li class="project" data-name="c_graphics">
+			<h3 class="name"><a href="https://github.com/boris-volkov/Cgraphics">C Graphics</a></h3>
+			<details><summary>Rasterising with no window system</summary>
+				<p>A headless graphics library: rasterising and writing out images with no windowing system involved.</p></details>
+			<span class="tech">C</span>
+			<a class="source" href="https://github.com/boris-volkov/Cgraphics" aria-label="Source of C Graphics">Source</a>
+		</li>
+
+		<li class="project" data-name="handheld">
+			<h3 class="name"><a href="https://github.com/boris-volkov/handheld">Handheld</a></h3>
+			<details><summary>A computer built for math practice</summary>
+				<p>A purpose-built handheld computer for math practice &mdash; the hardware and the software that runs on it.</p></details>
+			<span class="tech">C++ &middot; embedded</span>
+			<a class="source" href="https://github.com/boris-volkov/handheld" aria-label="Source of Handheld">Source</a>
+		</li>
+
+		<li class="project" data-name="LMC">
+			<h3 class="name"><a href="/LMC/">Little Man Computer</a></h3>
+			<details><summary>A CPU you can step through</summary>
+				<p>A working Little Man Computer. Write assembly, watch it assemble into numbered mailboxes, then step through one instruction at a time and see the accumulator and program counter move. The whole machine fits on one screen, so nothing about it is hidden.</p></details>
+			<span class="tech">JavaScript &middot; React</span>
+			<a class="source" href="https://github.com/boris-volkov/LMC" aria-label="Source of Little Man Computer">Source</a>
+			<a class="run btn" href="/LMC/" aria-label="Open Little Man Computer">Open</a>
+		</li>
+
+	</ul>
+
+	<section data-dir="examples" class="sub">
+		<h3>Examples</h3>
+		<ul class="panel">
+
+			<li class="project" data-name="chaos_graph">
+				<h4 class="name"><a href="https://github.com/boris-volkov/chaos_graph">Chaos Graph</a></h4>
+				<details><summary>The bifurcation diagram, plotted</summary>
+					<p>Plots the bifurcation diagram &mdash; orderly in places, indistinguishable from random in others, from one simple iterated rule.</p></details>
+				<span class="tech">Python &middot; Matplotlib</span>
+				<a class="source" href="https://github.com/boris-volkov/chaos_graph" aria-label="Source of Chaos Graph">Source</a>
+			</li>
+
+			<li class="project" data-name="connect_four">
+				<h4 class="name"><a href="https://github.com/boris-volkov/connect_four">Connect Four</a></h4>
+				<details><summary>Connect four in unicode blocks</summary>
+					<p>Connect four in the terminal, drawn with coloured unicode blocks. Full-screen the terminal and raise the font size and it starts to look like a real board.</p></details>
+				<span class="tech">Python &middot; terminal</span>
+				<a class="source" href="https://github.com/boris-volkov/connect_four" aria-label="Source of Connect Four">Source</a>
+			</li>
+
+			<li class="project" data-name="stock_trader">
+				<h4 class="name"><a href="https://github.com/boris-volkov/stock_trader">Stock Trader</a></h4>
+				<details><summary>A deliberately silly trading sim</summary>
+					<p>One company, ten thousand dollars, rent due monthly, coin-flip prices. At year's end it tells you what the perfect run would have earned.</p></details>
+				<span class="tech">Python &middot; terminal</span>
+				<a class="source" href="https://github.com/boris-volkov/stock_trader" aria-label="Source of Stock Trader">Source</a>
+			</li>
+
+		</ul>
+	</section>
+	</div>
 </section>
 
 </main>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     The terminal.
+<footer class="foot">
+	<p>No frameworks, no build step, no analytics, no cookie banner.</p>
+	<p><a href="/design/">How these pages are designed</a></p>
+</footer>
 
-     Empty chrome; terminal.js fills the scrollback and the reader.
-     Nothing in here is content, so it costs a no-script visitor nothing.
-     ═══════════════════════════════════════════════════════════════ -->
-<div class="page" id="term" hidden>
-	<div class="frame">
-		<div class="screen">
-
-			<h1 class="sr-only">boris_volkov &mdash; programs for practicing math, music, chess and go</h1>
-
-			<div class="tbody" id="tbody">
-				<div class="content">
-					<div id="log" role="log" aria-live="polite"></div>
-					<div class="prompt" id="promptline"><span class="seg-prompt-user" id="p-user"></span><span class="seg-sym">:</span><span class="seg-prompt-path" id="p-path"></span><span class="seg-sym">$ </span><span id="p-input"></span><span class="cursor" aria-hidden="true"></span><input id="cli" class="cli" aria-label="terminal input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
-				</div>
-			</div>
-
-			<div class="status">
-				<div class="status-side"><span class="chip" id="s-brand"></span><span class="status-path" id="s-path"></span></div>
-				<div class="status-side"><button type="button" class="thbtn" data-set-theme="dark">dark</button><button type="button" class="thbtn" data-set-theme="light">light</button></div>
-			</div>
-
-			<div class="reader" id="reader" tabindex="-1" hidden>
-				<div class="reader-scroll" id="reader-scroll">
-					<div class="reader-col">
-						<div class="reader-kicker" id="r-kicker"></div>
-						<h2 class="reader-title" id="r-title"></h2>
-						<div class="reader-meta" id="r-meta"></div>
-						<div class="reader-rule"></div>
-						<div id="r-body"></div>
-						<div class="actions" id="r-actions"></div>
-						<div class="reader-hint" id="r-hint"></div>
-					</div>
-				</div>
-				<div class="status">
-					<div class="status-side"><span class="chip chip-mode">NORMAL</span><span class="status-path" id="r-file"></span></div>
-					<div class="status-side"><button type="button" class="back" id="r-back">:q &lsaquo; back</button></div>
-				</div>
-			</div>
-
-		</div>
-	</div>
-</div>
-
-<script src="terminal.js"></script>
 </body>
 </html>
