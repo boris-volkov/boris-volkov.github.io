@@ -21,8 +21,7 @@ CSS: no frameworks, no build step, nothing to install.
 <li class="project" data-name="thing">
 	<h3 class="name"><a href="/thing/">Thing</a></h3>
 	<details><summary>One short line about it</summary>
-		<p>The longer description, which opens under the line.</p></details>
-	<span class="tech">JavaScript</span>
+		<p>What it does, in a sentence or two.</p></details>
 	<a class="source" href="https://github.com/boris-volkov/thing" aria-label="Source of Thing">Source</a>
 	<a class="run btn" href="/thing/" aria-label="Open Thing">Open</a>
 </li>

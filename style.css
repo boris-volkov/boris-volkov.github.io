@@ -30,7 +30,6 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 }
 .category > header { padding-top: 14px; }
 .category h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
-.category > header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .category ul { margin: 0; padding: 0; list-style: none; }
 .sub { margin-top: 20px; }
 .sub h3 { margin: 0 0 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -38,8 +37,8 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 /* ── one project ── */
 .project {
 	display: grid; align-items: center;
-	grid-template-columns: minmax(0, 1fr) 170px 52px 88px;
-	grid-template-areas: "name tech source run" "about tech source run";
+	grid-template-columns: minmax(0, 1fr) 52px 88px;
+	grid-template-areas: "name source run" "about source run";
 	column-gap: 16px;
 	padding: 12px 14px 12px 16px;
 }
@@ -48,7 +47,6 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 	.project:has(details[open]) { align-items: start; }
 	.project:has(details[open]) .run    { margin-top: 3px; }
 	.project:has(details[open]) .source { margin-top: 10px; }
-	.project:has(details[open]) .tech   { margin-top: 11px; }
 }
 .project + .project { border-top: 1px solid var(--line); }
 
@@ -72,7 +70,6 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .project summary:hover { color: var(--ink); }
 .project details p { margin: 8px 0 4px; max-width: 62ch; line-height: 1.6; }
 
-.tech   { grid-area: tech; font-size: 12px; color: var(--muted); }
 .source { grid-area: source; font-size: 13px; }
 .run    { grid-area: run; }
 
@@ -86,8 +83,6 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 860px) {
 	.category { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 	.category > header { padding: 0 0 0 2px; }
-	.project { grid-template-columns: minmax(0, 1fr) 52px 88px; grid-template-areas: "name source run" "about source run"; }
-	.tech { display: none; }
 }
 @media (max-width: 620px) {
 	.topbar { flex-wrap: wrap; gap: 0 14px; padding: 6px 12px 4px 16px; }
