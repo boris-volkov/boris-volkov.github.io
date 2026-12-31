@@ -1,72 +1,69 @@
 # boris-volkov.github.io
 
-The landing page. It looks like a UNIX terminal; the projects are files
-in it. Three files, no frameworks, no build step, nothing to install:
+The landing page, and the design the other pages share. Plain HTML and
+CSS: no frameworks, no build step, nothing to install.
 
 | file | what it is |
 |---|---|
 | `index.html` | the page, **and the list of every project** |
-| `style.css` | all styling, both colour themes |
-| `terminal.js` | the shell — commands, listings, the reader |
+| `style.css` | the landing page's own layout |
+| `design/base.css` | shared colours, type and controls, for this page and any other |
+| `design/index.html` | the design document, live at `/design/` |
 
 ---
 
 ## Adding or changing a project
 
-**Everything lives in `index.html`.** `terminal.js` reads the list out of
-the markup at load time and builds the filesystem from it. There is no
-second copy anywhere — add an `<li>` and you are done.
-
-Find the right `<section data-dir="…">` (`browser`, `native` or `python`)
-and add:
+**Everything lives in `index.html`.** Find the right
+`<section data-dir="…">` and add, in alphabetical order:
 
 ```html
-<li data-name="thing"
-    data-summary="short line, shown beside the name"
-    data-tech="javascript"
-    data-run="/thing/"
-    data-code="https://github.com/boris-volkov/thing">
-	<h3>thing</h3>
-	<p>The longer description. This is what you see when you click the
-	   name, not the buttons.</p>
+<li class="project" data-name="thing">
+	<h3 class="name"><a href="/thing/">Thing</a></h3>
+	<details><summary>One short line about it</summary>
+		<p>The longer description, which opens under the line.</p></details>
+	<span class="tech">JavaScript</span>
+	<a class="source" href="https://github.com/boris-volkov/thing" aria-label="Source of Thing">Source</a>
+	<a class="run btn" href="/thing/" aria-label="Open Thing">Open</a>
 </li>
 ```
 
-| attribute | effect |
-|---|---|
-| `data-name` | the filename it appears as |
-| `data-summary` | the line beside it in `ls`. **Hidden for now** (`SHOW_DESCRIPTIONS = false` in `terminal.js`); keep under 35 characters for when it returns |
-| `data-tech` | shown under the title in the write-up |
-| `data-run` | where `[run]` goes. **Its presence is what makes the file an executable** — green, marked `*`, and `./name` works. Leave it out for source-only projects |
-| `data-run-label` | when "run" is the wrong verb. `go_station` uses `download` |
-| `data-code` | where `[source]` goes |
-
-Order in the file does not matter — listings sort themselves
-(directories first, then alphabetically), the same as real `ls`.
+- **Nothing to run in a browser?** Leave out the `run` link and point the
+  name at the source. When "open" is the wrong verb, change the word: Go
+  Station says "Download".
+- **A new category** is a copy of a whole `<section class="category">`, plus
+  a link in the `<nav>` at the top. `data-dir` is the name of its folder in
+  `Documents\GitHub`. There is no Essays section until there is an essay.
 
 ## Things that will bite you
 
-**Every project needs a `data-code`.** The whole point of the site is
-that anything you can run, you can also read. A row without a source
-link should never ship.
-
-**Keep `data-summary` short.** Listings are three columns of monospace
-text padded with literal spaces, measured to fit 88 characters total.
-The longest name is 17 characters and the buttons take 20, so a summary
-much over 35 will push the row wide enough to scroll sideways.
+**Every project needs a source link.** The whole point of the site is
+that anything you can run, you can also read.
 
 **Internal links stay root-relative** — `/mandelbrot_set/`, not
 `https://boris-volkov.github.io/mandelbrot_set/`. That is what lets the
 whole site move to borisvolkov.com without editing every link. Only
 github.com and matharcade.io are absolute.
 
-**Don't delete the `<main id="source">` list.** It is the page with
-JavaScript off, and it is what search engines read. The script hides it;
-it is not decoration.
+**`design/base.css` is shared.** Once other programs link to it, a change
+there changes them too. Anything particular to this page goes in
+`style.css`.
 
-**Rows are `white-space: pre`.** The tree connectors and the aligned
-columns are real spaces. If a message needs to wrap, it is a different
-row kind (`wrap`), not a change to `.row`.
+## Bringing the other pages over
+
+The rules are at `/design/`. Where each page stood in December 2026:
+
+| page | what it needs |
+|---|---|
+| Still Life | sentence-case panel titles, name linked to `/`. The design is mostly taken from here |
+| Mathematics Concept Atlas | name linked to `/`, slightly less yellow paper. Keeps its typeface and cards |
+| Box Plots, Piano Lab, Little Man Computer, Perfect Pencil | already warm: swap in the shared colours and fonts, add or adjust the top bar |
+| Juggler | right colours; the retro window becomes an ordinary panel |
+| Pass-Alive Shapes, Fluids | sound layout, but cold greys or black and white, and their own fonts |
+| Fifteen Puzzle, Sixteen Puzzle, Game of Life, 2D Engine | old blue-grey theme: new surroundings and controls, same picture |
+| Mandelbrot Set | the picture stays; controls move onto paper |
+| Sets Playground, The Princess Test, Piano Visualizer | dark or terminal-styled throughout: the most work |
+| Math Arcade | nothing; it keeps its own look |
 
 ## Trying it before you push
 
@@ -100,7 +97,7 @@ Three things the repo needs:
 - **`README.md`** — it is where `[source]` lands, so it is the first
   thing anyone reads about the program.
 
-Then add the `<li>` here, pointing `data-run` at `/thing/`.
+Then link `/design/base.css` from its page, and add the `<li>` here.
 
 ---
 
